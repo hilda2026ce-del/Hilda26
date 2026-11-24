@@ -26,6 +26,10 @@
             min-height: 100vh;
         }
 
+        body.step-one-visible {
+            background: linear-gradient(rgba(245, 245, 247, 0.52), rgba(245, 245, 247, 0.52)), url("https://i.ibb.co/G43pDSGG/IMG-2447.jpg") center / cover fixed no-repeat;
+        }
+
         .page-container {
             min-height: 100vh;
             display: flex;
@@ -106,7 +110,7 @@
         }
 
         .lock {
-            font-size: 20px;
+            font-size: 18px;
         }
 
         .press-text {
@@ -271,8 +275,8 @@
             top: 20px;
             right: 14px;
             z-index: 9999;
-            width: min(330px, calc(100vw - 28px));
-            padding: 13px 16px;
+            width: min(285px, calc(100vw - 28px));
+            padding: 10px 13px;
             border-radius: 20px;
             background: #fff;
             color: #111;
@@ -294,7 +298,7 @@
             font-size: 20px;
             line-height: 1.2;
             font-weight: 600;
-            margin-bottom: 9px;
+            margin-bottom: 7px;
         }
 
         .external-browser-hint-dots {
@@ -305,18 +309,18 @@
         .external-browser-hint-message {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             color: #393d49;
-            font-size: clamp(13px, 4vw, 17px);
+            font-size: clamp(12px, 3.5vw, 15px);
             line-height: 1.2;
             font-weight: 600;
             white-space: nowrap;
         }
 
         .external-browser-hint-icon {
-            flex: 0 0 19px;
-            width: 19px;
-            height: 19px;
+            flex: 0 0 17px;
+            width: 17px;
+            height: 17px;
         }
     </style>
 </head>
@@ -446,10 +450,12 @@
             const isStepTwo = params.get("step") === "2";
 
             if (isStepTwo || !isSnapchat) {
+                document.body.classList.remove("step-one-visible");
                 step1.style.display = "none";
                 step2.style.display = "flex";
                 externalBrowserHint.style.display = "none";
             } else {
+                document.body.classList.add("step-one-visible");
                 step1.style.display = "flex";
                 step2.style.display = "none";
                 externalBrowserHint.style.display = "block";
