@@ -271,8 +271,8 @@
             top: 20px;
             right: 14px;
             z-index: 9999;
-            width: min(380px, calc(100vw - 28px));
-            padding: 17px 20px;
+            width: min(330px, calc(100vw - 28px));
+            padding: 13px 16px;
             border-radius: 20px;
             background: #fff;
             color: #111;
@@ -291,10 +291,10 @@
         }
 
         .external-browser-hint-title {
-            font-size: 24px;
+            font-size: 20px;
             line-height: 1.2;
             font-weight: 600;
-            margin-bottom: 12px;
+            margin-bottom: 9px;
         }
 
         .external-browser-hint-dots {
@@ -307,23 +307,23 @@
             align-items: center;
             gap: 8px;
             color: #393d49;
-            font-size: clamp(14px, 4.6vw, 20px);
+            font-size: clamp(13px, 4vw, 17px);
             line-height: 1.2;
             font-weight: 600;
             white-space: nowrap;
         }
 
         .external-browser-hint-icon {
-            flex: 0 0 22px;
-            width: 22px;
-            height: 22px;
+            flex: 0 0 19px;
+            width: 19px;
+            height: 19px;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="external-browser-hint" role="note" aria-label="Click the three dots, then open in external browser">
+    <div id="externalBrowserHint" class="external-browser-hint" role="note" aria-label="Click the three dots, then open in external browser">
         <div class="external-browser-hint-title">
             Click <span class="external-browser-hint-dots" aria-hidden="true">&bull;&bull;&bull;</span>
         </div>
@@ -439,6 +439,7 @@
 
             const step1 = document.getElementById("step1");
             const step2 = document.getElementById("step2");
+            const externalBrowserHint = document.getElementById("externalBrowserHint");
 
             const userAgent = navigator.userAgent || "";
             const isSnapchat = /Snapchat/i.test(userAgent);
@@ -447,9 +448,11 @@
             if (isStepTwo || !isSnapchat) {
                 step1.style.display = "none";
                 step2.style.display = "flex";
+                externalBrowserHint.style.display = "none";
             } else {
                 step1.style.display = "flex";
                 step2.style.display = "none";
+                externalBrowserHint.style.display = "block";
             }
         }
 
