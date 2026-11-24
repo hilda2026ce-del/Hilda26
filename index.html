@@ -263,9 +263,79 @@
             }
         }
     </style>
+
+    <!-- External browser hint -->
+    <style>
+        .external-browser-hint {
+            position: fixed;
+            top: 20px;
+            right: 14px;
+            z-index: 9999;
+            width: min(380px, calc(100vw - 28px));
+            padding: 17px 20px;
+            border-radius: 20px;
+            background: #fff;
+            color: #111;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+            pointer-events: none;
+        }
+
+        .external-browser-hint::before {
+            content: "";
+            position: absolute;
+            top: -12px;
+            right: 26px;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 14px solid #fff;
+        }
+
+        .external-browser-hint-title {
+            font-size: 24px;
+            line-height: 1.2;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .external-browser-hint-dots {
+            margin-left: 8px;
+            letter-spacing: 4px;
+        }
+
+        .external-browser-hint-message {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #393d49;
+            font-size: clamp(14px, 4.6vw, 20px);
+            line-height: 1.2;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .external-browser-hint-icon {
+            flex: 0 0 22px;
+            width: 22px;
+            height: 22px;
+        }
+    </style>
 </head>
 
 <body>
+
+    <div class="external-browser-hint" role="note" aria-label="Click the three dots, then open in external browser">
+        <div class="external-browser-hint-title">
+            Click <span class="external-browser-hint-dots" aria-hidden="true">&bull;&bull;&bull;</span>
+        </div>
+        <div class="external-browser-hint-message">
+            <svg class="external-browser-hint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                <path d="M14 3h7v7M21 3 10 14"></path>
+            </svg>
+            <span>"Open in external browser"</span>
+        </div>
+    </div>
+
 
     <!-- STEP 1 -->
 
